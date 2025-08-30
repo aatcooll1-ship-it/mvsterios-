@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pria 1% - Jadilah Berbeda dari Orang Lain</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #e74c3c;
+            --accent: #3498db;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --gray: #7f8c8d;
+            --shadow: 0 4px 15px rgba(0,0,0,0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: #f8f9fa;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-right: 10px;
+            color: var(--accent);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 25px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 8px 15px;
+            border-radius: 4px;
+        }
+
+        nav ul li a:hover {
+            background-color: rgba(255,255,255,0.2);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1521791136064-7986c2920216?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80') no-repeat center center/cover;
+            color: white;
+            text-align: center;
+            padding: 8rem 0;
+        }
+
+        .hero h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+            font-weight: 300;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--secondary);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            box-shadow: 0 4px 15px rgba(231, 76, 60, 0.3);
+        }
+
+        .btn:hover {
+            background-color: #c0392b;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(231, 76, 60, 0.4);
+        }
+
+        /* Table of Contents */
+        .toc {
+            background-color: white;
+            padding: 4rem 0;
+            box-shadow: var(--shadow);
+        }
+
+        .section-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--primary);
+            position: relative;
+        }
+
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--secondary);
+        }
+
+        .toc-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .toc-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: var(--transition);
+            border-left: 5px solid var(--accent);
+        }
+
+        .toc-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        .toc-card-header {
+            background-color: var(--primary);
+            color: white;
+            padding: 15px 20px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 1.2rem;
+        }
+
+        .toc-card-body {
+            padding: 20px;
+        }
+
+        .toc-card-body p {
+            margin-bottom: 15px;
+            color: var(--gray);
+        }
+
+        .toc-card-footer {
+            padding: 15px 20px;
+            background-color: #f8f9fa;
+            border-top: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .page-count {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .read-btn {
+            background-color: var(--accent);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            font-size: 0.9rem;
+        }
+
+        .read-btn:hover {
+            background-color: #2980b9;
+        }
+
+        /* Chapter Content */
+        .chapter {
+            padding: 4rem 0;
+            background-color: white;
+        }
+
+        .chapter-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .chapter-number {
+            display: inline-block;
+            background-color: var(--secondary);
+            color: white;
+            width: 60px;
+            height: 60px;
+            line-height: 60px;
+            border-radius: 50%;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .chapter-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.2rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .chapter-intro {
+            max-width: 800px;
+            margin: 0 auto 3rem;
+            text-align: center;
+            color: var(--gray);
+            font-size: 1.1rem;
+        }
+
+        .content-section {
+            margin-bottom: 4rem;
+        }
+
+        .section-heading {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .section-heading i {
+            margin-right: 15px;
+            color: var(--secondary);
+        }
+
+        .content-box {
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            margin-bottom: 2rem;
+        }
+
+        .content-box p {
+            margin-bottom: 1.5rem;
+            text-align: justify;
+        }
+
+        .highlight {
+            background-color: rgba(231, 76, 60, 0.1);
+            border-left: 4px solid var(--secondary);
+            padding: 15px 20px;
+            margin: 2rem 0;
+            font-style: italic;
+            color: var(--dark);
+        }
+
+        .chapter-navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 4rem;
+            padding-top: 2rem;
+            border-top: 1px solid #eee;
+        }
+
+        .nav-btn {
+            display: flex;
+            align-items: center;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .nav-btn:hover {
+            color: var(--secondary);
+        }
+
+        .nav-btn i {
+            margin: 0 10px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary);
+            color: white;
+            padding: 3rem 0 1rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            margin-bottom: 2rem;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 1.5rem 0;
+        }
+
+        .social-links a {
+            color: white;
+            font-size: 1.5rem;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            color: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.9rem;
+            color: #bbb;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+            }
+            
+            .toc-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 5px;
+            }
+            
+            .hero {
+                padding: 5rem 0;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .chapter-title {
+                font-size: 1.8rem;
+            }
+            
+            .content-box {
+                padding: 20px;
+            }
+            
+            .chapter-navigation {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .toc-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .chapter-number {
+                width: 50px;
+                height: 50px;
+                line-height: 50px;
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <i class="fas fa-book-open"></i>
+                <span>Pria 1%</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Beranda</a></li>
+                    <li><a href="#chapters">Bab</a></li>
+                    <li><a href="#about">Tentang</a></li>
+                    <li><a href="#contact">Kontak</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>Pria 1%: Jadilah Berbeda dari Orang Lain</h1>
+            <p>Transformasi diri Anda menjadi pria unggul yang berbeda dari 99% pria lainnya dengan prinsip-prinsip kehidupan yang powerful</p>
+            <a href="#chapters" class="btn">Mulai Membaca</a>
+        </div>
+    </section>
+
+    <!-- Table of Contents -->
+    <section class="toc" id="chapters">
+        <div class="container">
+            <h2 class="section-title">Daftar Isi</h2>
+            <div class="toc-grid">
+                <!-- Bab 1 -->
+                <div class="toc-card">
+                    <div class="toc-card-header">Bab 1: Mindset Pemenang</div>
+                    <div class="toc-card-body">
+                        <p>Membangun fondasi mental yang kuat untuk meraih kesuksesan luar biasa</p>
+                    </div>
+                    <div class="toc-card-footer">
+                        <span class="page-count">Halaman 1-11</span>
+                        <a href="#chapter1" class="read-btn">Baca</a>
+                    </div>
+                </div>
+                
+                <!-- Bab 2 -->
+                <div class="toc-card">
+                    <div class="toc-card-header">Bab 2: Disiplin Bukan Pilihan</div>
+                    <div class="toc-card-body">
+                        <p>Mengapa disiplin adalah senjata utama pria 1% dan cara membangunnya</p>
+                    </div>
+                    <div class="toc-card-footer">
+                        <span class="page-count">Halaman 12-22</span>
+                        <a href="#chapter2" class="read-btn">Baca</a>
+                    </div>
+                </div>
+                
+                <!-- Bab 3 -->
+                <div class="toc-card">
+                    <div class="toc-card-header">Bab 3: Kekuatan Fokus</div>
+                    <div class="toc-card-body">
+                        <p>Bagaimana memfokuskan energi Anda pada hal-hal yang benar-benar penting</p>
+                    </div>
+                    <div class="toc-card-footer">
+                        <span class="page-count">Halaman 23-33</span>
+                        <a href="#chapter3" class="read-btn">Baca</a>
+                    </div>
+                </div>
+                
+                <!-- Bab 4 -->
+                <div class="toc-card">
+                    <div class="toc-card-header">Bab 4: Kesehatan adalah Kekayaan</div>
+                    <div class="toc-card-body">
+                        <p>Mengoptimalkan kesehatan fisik dan mental untuk performa puncak</p>
+                    </div>
+                    <div class="toc-card-footer">
+                        <span class="page-count">Halaman 34-44</span>
+                        <a href="#chapter4" class="read-btn">Baca</a>
+                    </div>
+                </div>
+                
+                <!-- Bab 5 -->
+                <div class="toc-card">
+                    <div class="toc-card-header">Bab 5: Membangun Kekayaan</div>
+                    <div class="toc-card-body">
+                        <p>Prinsip-prinsip keuangan yang mengubah hidup dan menciptakan kebebasan</p>
+                    </div>
+                    <div class="toc-card-footer">
+                        <span class="page-count">Halaman 45-55</span>
+                        <a href="#chapter5" class="read-btn">Baca</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chapter 1 -->
+    <section class="chapter" id="chapter1">
+        <div class="container">
+            <div class="chapter-header">
+                <div class="chapter-number">1</div>
+                <h2 class="chapter-title">Mindset Pemenang</h2>
+                <p class="chapter-intro">Membangun fondasi mental yang kuat untuk meraih kesuksesan luar biasa</p>
+            </div>
+            
+            <div class="content-section">
+                <h3 class="section-heading"><i class="fas fa-exclamation-triangle"></i> Tamparan</h3>
+                <div class="content-box">
+                    <p>Realitas pahit yang harus Anda terima: 99% pria di dunia ini menjalani hidup dalam keadaan medioker. Mereka terjebak dalam zona nyaman, mengikuti arus tanpa tujuan jelas, dan akhirnya menyesali hidup mereka di hari tua. Anda mungkin salah satunya, atau mungkin sedang berada di ambang keputusan untuk berubah.</p>
+                    
+                    <p>Statistik menunjukkan bahwa hanya 1% populasi pria yang benar-benar mencapai kesuksesan luar biasa dalam hidup mereka. Sisanya? Mereka hanya bertahan, bukan berkembang. Mereka bekerja keras untuk orang lain, membangun mimpi orang lain, dan hidup dengan gaji yang pas-pasan. Ironisnya, mereka memiliki potensi yang sama dengan pria 1%, tapi mindset mereka yang membatasi.</p>
+                    
+                    <p>Pertanyaan yang harus Anda tanyakan pada diri sendiri: Apakah Anda akan menjadi bagian dari 99% yang menyesal, atau 1% yang menang? Keputusan ini harus Anda buat sekarang, karena waktu terus berjalan dan setiap hari yang Anda lewatkan tanpa perubahan adalah hari yang hilang selamanya.</p>
+                    
+                    <div class="highlight">
+                        "Kebanyakan pria meninggal pada usia 25 tahun, tetapi tidak dikuburkan hingga berusia 75 tahun." - Benjamin Franklin
+                    </div>
+                    
+                    <p>Fakta lain: Orang rata-rata menghabiskan lebih dari 5 jam per hari untuk menonton TV atau berselancar di media sosial. Itu lebih dari 35 jam seminggu! Bayangkan jika waktu itu digunakan untuk belajar keterampilan baru, membangun bisnis, atau meningkatkan diri. Perbedaan antara pria 1% dan 99% bukan pada bakat atau keberuntungan, tapi pada bagaimana mereka menginvestasikan waktu mereka.</p>
+                    
+                    <p>Anda mungkin berpikir, "Saya sudah bekerja keras, tapi hasilnya tidak sebanding." Tamparan berikutnya: Bekerja keras saja tidak cukup! Banyak pria yang bekerja keras sepanjang hidup mereka tapi tetap miskin dan tidak bahagia. Yang membedakan adalah bekerja cerdas dengan strategi yang tepat, dan itu dimulai dengan mindset yang benar.</p>
+                    
+                    <p>Terakhir, ingatlah bahwa dunia tidak akan berubah untuk Anda. Tidak ada yang akan datang menyelamatkan Anda atau memberikan Anda tiket gratis menuju kesuksesan. Satu-satunya orang yang bisa mengubah hidup Anda adalah Anda sendiri, dan itu dimulai dengan mengubah cara Anda berpikir.</p>
+                </div>
+            </div>
+            
+            <div class="content-section">
+                <h3 class="section-heading"><i class="fas fa-lightbulb"></i> Motivasi</h3>
+                <div class="content-box">
+                    <p>Setiap pria hebat dalam sejarah dimulai dari titik nol. Mereka bukan dilahirkan dengan bakat luar biasa atau keberuntungan tak terbatas. Yang mereka miliki adalah mindset yang berbeda - keyakinan bahwa mereka bisa mengubah hidup mereka tidak peduli seberapa sulit keadaannya.</p>
+                    
+                    <p>Henry Ford bangkrut lima kali sebelum mendirikan Ford Motor Company. Thomas Edison gagal ribuan kali sebelum menemukan bola lampu. J.K. Rowling tinggal di kamar sempit dan bergantung pada tunjangan sebelum Harry Potter menjadi fenomena global. Apa yang mereka miliki yang tidak dimiliki orang lain? Mereka memiliki ketahanan mental dan keyakinan yang tak tergoyahkan pada visi mereka.</p>
+                    
+                    <p>Anda memiliki kekuatan yang sama dalam diri Anda. Setiap hari adalah kesempatan baru untuk memulai kembali, untuk membuat keputusan yang berbeda, untuk mengambil langkah ke arah yang lebih baik. Mindset pemenang bukan tentang tidak pernah gagal, tapi tentang bangkit setiap kali Anda jatuh dan belajar dari setiap kegagalan.</p>
+                    
+                    <div class="highlight">
+                        "Hidup bukan tentang menemukan diri Anda sendiri. Hidup adalah tentang menciptakan diri Anda sendiri." - George Bernard Shaw
+                    </div>
+                    
+                    <p>Bayangkan diri Anda lima tahun dari sekarang. Apa yang ingin Anda capai? Siapa yang ingin Anda menjadi? Pria 1% tidak hidup secara default - mereka mendesain hidup mereka dengan sengaja. Mereka menetapkan tujuan yang ambisius, membuat rencana yang detail, dan mengambil tindakan konsisten setiap hari.</p>
+                    
+                    <p>Keuntungan terbesar yang Anda miliki sekarang adalah kesadaran. Dengan membaca buku ini, Anda sudah selangkah lebih maju dari 99% pria lain yang tidak pernah mencari pengetahuan atau mencoba meningkatkan diri. Anda sudah menunjukkan bahwa Anda peduli dengan masa depan Anda dan ingin membuat perubahan.</p>
+                    
+                    <p>Ingatlah bahwa perubahan besar dimulai dari langkah kecil. Anda tidak perlu mengubah semuanya dalam semalam. Mulailah dengan membiasakan diri membaca setiap hari, bangun lebih pagi, berolahraga secara teratur, atau menghabiskan waktu dengan orang-orang yang menginspirasi Anda. Setiap kebiasaan kecil yang Anda bangun hari ini akan menjadi fondasi untuk kesuksesan besar di masa depan.</p>
+                    
+                    <p>Terakhir, percayalah pada diri Anda sendiri. Tidak ada yang lebih kuat daripada keyakinan bahwa Anda bisa mencapai apa pun yang Anda tetapkan dalam pikiran Anda. Ketika Anda memiliki keyakinan itu, tidak ada rintangan yang terlalu besar, tidak ada tantangan yang terlalu sulit, dan tidak ada batasan yang bisa menghentikan Anda.</p>
+                    
+                    <p>Anda lahir untuk menjadi luar biasa. Sekarang saatnya untuk membuktikannya.</p>
+                </div>
+            </div>
+            
+            <div class="chapter-navigation">
+                <a href="#chapters" class="nav-btn">
+                    <i class="fas fa-arrow-left"></i> Kembali ke Daftar Isi
+                </a>
+                <a href="#chapter2" class="nav-btn">
+                    Bab Berikutnya: Disiplin Bukan Pilihan <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chapter 2 -->
+    <section class="chapter" id="chapter2">
+        <div class="container">
+            <div class="chapter-header">
+                <div class="chapter-number">2</div>
+                <h2 class="chapter-title">Disiplin Bukan Pilihan</h2>
+                <p class="chapter-intro">Mengapa disiplin adalah senjata utama pria 1% dan cara membangunnya</p>
+            </div>
+            
+            <div class="content-section">
+                <h3 class="section-heading"><i class="fas fa-exclamation-triangle"></i> Tamparan</h3>
+                <div class="content-box">
+                    <p>Kenyataan yang menyakitkan: Kebanyakan pria menghabiskan hidup mereka menjadi budak dari keinginan sesaat. Mereka memilih kesenangan instan daripada kepuasan jangka panjang. Mereka menunda-nunda pekerjaan penting, mengorbankan produktivitas untuk hiburan, dan akhirnya bertanya-tanya mengapa mereka tidak maju-maju dalam hidup.</p>
+                    
+                    <p>Disiplin bukanlah sesuatu yang Anda miliki atau tidak miliki. Ini adalah kebiasaan yang harus Anda bangun setiap hari. Dan kenyataannya, sebagian besar pria tidak memiliki disiplin yang cukup untuk mencapai tujuan besar mereka. Mereka memulai dengan semangat yang membara, tapi ketika tantangan muncul, mereka menyerah.</p>
+                    
+                    <p>Bayangkan ini: Anda memiliki rencana untuk bangun jam 5 pagi setiap hari untuk berolahraga dan belajar. Minggu pertama berjalan lancar. Minggu kedua, Anda mulai mencari alasan untuk tidak bangun. "Saya lelah," "Hanya satu hari ini saja," "Saya akan mulai lagi besok." Sebelum Anda sadari, kebiasaan itu telah lenyap dan Anda kembali ke pola lama.</p>
+                    
+                    <div class="highlight">
+                        "Kita menderita lebih banyak dalam imajinasi kita daripada dalam kenyataan." - Seneca
+                    </div>
+                    
+                    <p>Studi menunjukkan bahwa dibutuhkan rata-rata 66 hari untuk membentuk kebiasaan baru. Tapi kebanyakan pria menyerah setelah hanya beberapa hari atau minggu. Mereka tidak memiliki ketahanan mental untuk bertahan melalui periode sulit di mana kebiasaan baru belum terbentuk sepenuhnya.</p>
+                    
+                    <p>Fakta lain: Orang yang disiplin tidak hanya lebih sukses, mereka juga lebih bahagia dan lebih sehat. Mereka memiliki kontrol lebih besar atas hidup mereka dan merasa lebih puas dengan pencapaian mereka. Sementara itu, pria tanpa disiplin sering merasa stres, cemas, dan tidak puas dengan hidup mereka.</p>
+                    
+                    <p>Terakhir, ingatlah bahwa dunia ini penuh dengan gangguan. Media sosial, video game, acara TV, dan hiburan lainnya dirancang untuk mencuri perhatian dan waktu Anda. Jika Anda tidak memiliki disiplin yang kuat, Anda akan mudah terbawa arus dan menghabiskan waktu berharga Anda untuk hal-hal yang tidak membawa Anda lebih dekat ke tujuan Anda.</p>
+                </div>
+            </div>
+            
+            <div class="content-section">
+                <h3 class="section-heading"><i class="fas fa-lightbulb"></i> Motivasi</h3>
+                <div class="content-box">
+                    <p>Disiplin adalah jembatan antara tujuan dan pencapaian. Tanpa disiplin, tujuan terbesar Anda hanyalah mimpi. Dengan disiplin, bahkan tujuan yang tampaknya mustahil dapat menjadi kenyataan. Kabar baiknya: Disiplin adalah keterampilan yang bisa dipelajari dan dikuasai oleh siapa pun.</p>
+                    
+                    <p>Bayangkan seorang atlet Olimpiade. Mereka tidak lahir dengan disiplin super. Mereka membangunnya melalui latihan harian, komitmen yang tak tergoyahkan, dan kemauan untuk melakukan apa yang perlu dilakukan bahkan ketika mereka tidak mau. Mereka bangun pagi-pagi ketika orang lain masih tidur, mereka berlatih ketika orang lain bersenang-senang, dan mereka menolak godaan yang akan mengganggu persiapan mereka.</p>
+                    
+                    <p>Anda bisa melakukan hal yang sama. Mulailah dengan kecil. Pilih satu kebiasaan yang ingin Anda bangun. Mungkin bangun 30 menit lebih awal, membaca 10 halaman setiap hari, atau berolahraga 20 menit setiap pagi. Fokus pada satu kebiasaan ini selama 30 hari tanpa gagal. Setelah Anda menguasainya, tambahkan kebiasaan lain.</p>
+                    
+                    <div class="highlight">
+                        "Disiplin adalah kebebasan. Disiplin adalah kemampuan untuk memberikan perintah pada diri sendiri dan melakukannya." - Jocko Willink
+                    </div>
+                    
+                    <p>Salah satu rahasia pria 1% adalah mereka memahami konsep "disiplin kumulatif". Setiap tindakan kecil yang Anda lakukan dengan disiplin membangun momentum. Seperti bola salju yang menggelinding, semakin lama Anda bergerak, semakin besar momentumnya dan semakin mudah untuk terus bergerak.</p>
+                    
+                    <p>Strategi lain yang efektif adalah "aturan dua menit". Jika suatu tugas membutuhkan waktu kurang dari dua menit, lakukan sekarang juga. Ini membantu mengatasi kecenderungan untuk menunda-nunda dan membangun kebiasaan mengambil tindakan segera.</p>
+                    
+                    <p>Jangan lupa untuk merayakan kemenangan kecil Anda. Setiap kali Anda berhasil menjaga disiplin Anda, beri penghargaan pada diri sendiri. Ini tidak harus besar - mungkin secangkir kopi favorit Anda, 10 menit waktu untuk hobi Anda, atau sekadar pujian untuk diri sendiri. Penghargaan ini memperkuat perilaku positif dan membuat Anda lebih termotivasi untuk terus melanjutkan.</p>
+                    
+                    <p>Terakhir, ingatlah bahwa disiplin bukan tentang hukuman diri atau kehidupan yang ketat. Ini tentang memberdayakan diri Anda untuk menjadi versi terbaik dari diri Anda sendiri. Ini tentang mengendalikan hidup Anda daripada membiarkan hidup mengendalikan Anda. Dengan disiplin, Anda membuka pintu menuju potensi penuh Anda dan menciptakan kehidupan yang Anda impikan.</p>
+                    
+                    <p>Disiplin adalah pilihan. Pilihlah dengan bijak.</p>
+                </div>
+            </div>
+            
+            <div class="chapter-navigation">
+                <a href="#chapter1" class="nav-btn">
+                    <i class="fas fa-arrow-left"></i> Bab Sebelumnya: Mindset Pemenang
+                </a>
+                <a href="#chapter3" class="nav-btn">
+                    Bab Berikutnya: Kekuatan Fokus <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chapter 3 -->
+    <section class="chapter" id="chapter3">
+        <div class="container">
+            <div class="chapter-header">
+                <div class="chapter-number">3</div>
+                <h2 class="chapter-title">Kekuatan Fokus</h2>
+                <p class="chapter-intro">Bagaimana memfokuskan energi Anda pada hal-hal yang benar-benar penting</p>
+            </div>
+            
+            <div class="content-section">
+                <h3 class="section-heading"><i class="fas fa-exclamation-triangle"></i> Tamparan</h3>
+                <div class="content-box">
+                    <p>Realitas yang harus Anda hadapi: Kebanyakan pria hidup dalam keadaan terus-menerus terganggu. Mereka mencoba melakukan sepuluh hal sekaligus dan akhirnya tidak menyelesaikan satu pun dengan baik. Mereka memiliki perhatian yang terpecah antara pekerjaan, media sosial, email, notifikasi, dan godaan lainnya, dan akhirnya merasa kewalahan tanpa mencapai hasil yang berarti.</p>
+                    
+                    <p>Studi menunjukkan bahwa rata-rata orang memeriksa ponselnya lebih dari 150 kali sehari. Itu berarti setiap 6-7 menit, perhatian Anda teralihkan dari apa yang sedang Anda lakukan. Bayangkan berapa banyak potensi yang terbuang karena gangguan konstan ini. Setiap kali Anda terganggu, dibutuhkan rata-rata 23 menit untuk kembali fokus sepenuhnya pada tugas semula.</p>
+                    
+                    <p>Masalahnya bukan hanya pada gangguan eksternal, tapi juga internal. Kebanyakan pria memiliki pikiran yang berantakan, melompat dari satu ide ke ide lain tanpa menyelesaikan apa pun. Mereka memulai proyek baru sebelum menyelesaikan yang lama, membuat daftar tujuan yang panjang tanpa prioritas, dan akhirnya merasa frustrasi karena tidak ada kemajuan nyata.</p>
+                    
+                    <div class="highlight">
+                        "Fokus adalah kunci untuk segala jenis kesuksesan - dalam bisnis, dalam olahraga, dan dalam kehidupan." - Brian Tracy
+                    </div>
+                    
+                    <p>Fakta lain: Otak manusia tidak dirancang untuk multitasking. Ketika Anda mencoba melakukan beberapa hal sekaligus, Anda sebenarnya hanya beralih dengan cepat antar tugas, dan setiap peralihan menghabiskan energi mental dan mengurangi kualitas pekerjaan Anda. Penelitian menunjukkan bahwa multitasking dapat mengurangi produktivitas hingga 40%.</p>
+                    
+                    <p>Kebanyakan pria juga jatuh ke dalam perangkap "kegiatan sibuk". Mereka merasa produktif karena mereka selalu melakukan sesuatu, tetapi sebenarnya mereka hanya sibuk dengan hal-hal yang tidak penting. Mereka menjawab email yang tidak mendesak, menghadiri rapat yang tidak perlu, dan mengerjakan tugas-tugas kecil yang memberikan ilusi kemajuan tanpa hasil nyata.</p>
+                    
+                    <p>Terakhir, ingatlah bahwa waktu dan energi Anda adalah sumber daya terbatas. Setiap menit yang Anda habiskan untuk hal yang tidak penting adalah menit yang tidak bisa Anda dapatkan kembali. Jika Anda terus menyebarkan perhatian Anda terlalu tipis, Anda akan mencapai akhir hidup Anda dengan penyesalan karena tidak pernah benar-benar mendedikasikan diri untuk sesuatu yang besar.</p>
+                </div>
+            </div>
+            
+            <div class="content-section">
+                <h3 class="section-heading"><i class="fas fa-lightbulb"></i> Motivasi</h3>
+                <div class="content-box">
+                    <p>Fokus adalah superpower yang dimiliki oleh pria 1%. Kemampuan untuk memusatkan perhatian Anda pada satu hal penting dan mengabaikan segala gangguan adalah apa yang memisahkan mereka dari orang biasa. Kabar baiknya: Fokus adalah keterampilan yang bisa dikembangkan dan diperkuat seperti otot.</p>
+                    
+                    <p>Bayangkan sinar matahari. Ketika tersebar, sinar matahari hanya memberikan kehangatan. Tapi ketika difokuskan melalui lensa pembesar, sinar yang sama dapat membuat api dan membakar apa pun yang disentuhnya. Begitu juga dengan energi dan perhatian Anda. Ketika tersebar, Anda hanya mencapai hasil biasa. Tapi ketika difokuskan, Anda dapat mencapai hal-hal luar biasa.</p>
+                    
+                    <p>Salah satu strategi paling efektif untuk mengembangkan fokus adalah "waktu blok". Alih-alih mencoba melakukan banyak hal sekaligus, alokasikan blok waktu tertentu untuk satu tugas penting. Matikan notifikasi, tutup tab browser yang tidak relevan, dan berikan seluruh perhatian Anda pada tugas itu selama waktu yang ditentukan. Mulai dengan blok 25-30 menit dan secara bertahap tingkatkan.</p>
+                    
+                    <div class="highlight">
+                        "Kesuksesan adalah fokus intensif yang tidak terganggu menuju satu tujuan." - Tony Robbins
+                    </div>
+                    
+                    <p>Prinsip Pareto, atau aturan 80/20, adalah alat lain yang sangat berguna. Prinsip ini menyatakan bahwa 80% hasil Anda berasal dari 20% upaya Anda. Tugas Anda adalah mengidentifikasi 20% kegiatan yang memberikan hasil terbesar dan memfokuskan sebagian besar waktu dan energi Anda di sana. Sisanya? Delegasikan, otomatisasi, atau hapus sama sekali.</p>
+                    
+                    <p>Meditasi dan latihan perhatian penuh (mindfulness) juga dapat secara signifikan meningkatkan kemampuan fokus Anda. Latihan sederhana seperti fokus pada napas Anda selama 5-10 menit setiap hari dapat melatih otak Anda untuk mempertahankan perhatian dan mengabaikan gangguan. Semakin Anda berlatih, semakin kuat "otot fokus" Anda.</p>
+                    
+                    <p>Strategi lain adalah "hari tanpa gangguan". Pilih satu hari dalam seminggu di mana Anda mematikan notifikasi, tidak membuka media sosial, dan hanya fokus pada proyek-proyek penting Anda. Anda akan terkejut betapa banyak yang dapat Anda capai dalam waktu singkat ketika Anda tidak terganggu.</p>
+                    
+                    <p>Terakhir, ingatlah bahwa fokus bukan hanya tentang apa yang Anda lakukan, tapi juga tentang apa yang Anda tidak lakukan. Setiap "ya" yang Anda berikan kepada sesuatu yang tidak penting adalah "tidak" kepada sesuatu yang penting. Belajarlah untuk mengatakan tidak dengan tegas pada hal-hal yang tidak sejalan dengan tujuan utama Anda.</p>
+                    
+                    <p>Dengan mengembangkan fokus yang tajam, Anda tidak hanya akan lebih produktif, tetapi juga akan menemukan kedamaian dan kepuasan yang lebih besar dalam hidup Anda. Anda akan mencapai lebih banyak dalam waktu lebih singkat, dan Anda akan memiliki energi dan perhatian yang tersisa untuk hal-hal yang benar-benar penting bagi Anda.</p>
+                    
+                    <p>Fokus adalah pilihan. Pilihlah dengan bijak.</p>
+                </div>
+            </div>
+            
+            <div class="chapter-navigation">
+                <a href="#chapter2" class="nav-btn">
+                    <i class="fas fa-arrow-left"></i> Bab Sebelumnya: Disiplin Bukan Pilihan
+                </a>
+                <a href="#chapter4" class="nav-btn">
+                    Bab Berikutnya: Kesehatan adalah Kekayaan <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chapter 4 -->
+    <section class="chapter" id="chapter4">
+        <div class="container">
+            <div class="chapter-header">
+                <div class="chapter-number">4</div>
+                <h2 class="chapter-title">Kesehatan adalah Kekayaan</h2>
+                <p class="chapter-intro">Mengoptimalkan kesehatan fisik dan mental untuk performa puncak</p>
+            </div>
+            
+            <div class="content-section">
+                <h3 class="section-heading"><i class="fas fa-exclamation-triangle"></i> Tamparan</h3>
+                <div class="content-box">
+                    <p>Kenyataan pahit yang harus Anda terima: Kebanyakan pria mengabaikan kesehatan mereka sampai terlambat. Mereka mengorbankan tidur untuk bekerja lebih banyak, makan makanan cepat saji karena "tidak punya waktu", dan mengabaikan olahraga dengan alasan terlalu sibuk. Mereka lupa bahwa tubuh mereka adalah aset terbesar mereka, dan tanpa kesehatan yang baik, semua kesuksesan lain menjadi tidak berarti.</p>
+                    
+                    <p>Statistik menunjukkan bahwa penyakit jantung adalah pembunuh nomor satu pria di banyak negara, dan sebagian besar kasus dapat dicegah dengan gaya hidup yang lebih sehat. Tekanan darah tinggi, diabetes, dan obesitas juga semakin umum di kalangan pria, dan semuanya terkait dengan pilihan gaya hidup yang buruk.</p>
+                    
+                    <p>Mungkin Anda berpikir, "Saya masih muda, saya bisa menikmati apa saja sekarang dan mulai hidup sehat nanti." Tamparan berikutnya: Kerusakan yang Anda lakukan pada tubuh Anda sekarang akan terakumulasi dan muncul di kemudian hari. Setiap malam kurang tidur, setiap makanan olahan yang Anda makan, setiap hari tanpa aktivitas fisik - semuanya berkontribusi pada penurunan kesehatan Anda di masa depan.</p>
+                    
+                    <div class="highlight">
+                        "Kesehatan adalah mahkota di atas kepala orang sehat yang hanya orang sakit yang bisa melihatnya." - Rumi
+                    </div>
+                    
+                    <p>Fakta lain: Kesehatan mental juga sering diabaikan oleh pria. Stres kronis, kecemasan, dan depresi semakin umum, tetapi banyak pria enggan mencari bantuan karena stigma atau anggapan bahwa mereka harus "kuat" dan menangani semuanya sendiri. Akibatnya, mereka menderita diam-diam dan kinerja mereka di semua area hidup menurun.</p>
+                    
+                    <p>Kebanyakan pria juga tidak memahami hubungan langsung antara kesehatan fisik dan performa mental. Otak Anda membutuhkan nutrisi yang tepat, oksigenasi yang baik, dan istirahat yang cukup untuk berfungsi optimal. Tanpa fondasi kesehatan fisik yang kuat, Anda tidak bisa mengharapkan pikiran yang tajam, kreativitas yang tinggi, atau energi yang konsisten.</p>
+                    
+                    <p>Terakhir, ingatlah bahwa waktu yang Anda habiskan untuk merawat kesehatan Anda bukanlah biaya, melainkan investasi. Setiap jam yang Anda habiskan untuk berolahraga, setiap makanan bergizi yang Anda makan, setiap malam tidur nyenyak yang Anda dapatkan - semuanya adalah investasi dalam energi, vitalitas, dan umur panjang Anda. Mengabaikan kesehatan Anda adalah seperti menggadaikan masa depan Anda untuk kenyamanan sesaat.</p>
+                </div>
+            </div>
+            
+            <div class="content-section">
+                <h3 class="section-heading"><i class="fas fa-lightbulb"></i> Motivasi</h3>
+                <div class="content-box">
+                    <p>Kesehatan adalah fondasi dari segala hal yang hebat dalam hidup. Tanpa kesehatan yang optimal, Anda tidak bisa memberikan yang terbaik dalam karier, hubungan, atau tujuan apa pun yang Anda miliki. Kabar baiknya: Mengambil kendali atas kesehatan Anda adalah salah satu hal paling memberdayakan yang dapat Anda lakukan, dan hasilnya akan terlihat di hampir setiap area hidup Anda.</p>
+                    
+                    <p>Bayangkan memiliki energi tak terbatas sepanjang hari. Pikiran yang jelas dan fokus yang tajam. Tidur nyenyak setiap malam dan bangun merasa segar. Tubuh yang kuat dan tangguh yang dapat mendukung Anda dalam mengejar impian Anda. Ini bukan mimpi - ini adalah hasil dari mengutamakan kesehatan Anda.</p>
+                    
+                    <p>Salah satu langkah paling sederhana namun paling kuat adalah memulai hari Anda dengan air. Minum segelas air segera setelah bangun membantu menghidrasi tubuh Anda, memulai metabolisme Anda, dan membersihkan racun. Ini adalah kebiasaan kecil yang dapat memberikan dampak besar pada energi dan kesejahteraan Anda secara keseluruhan.</p>
+                    
+                    <div class="highlight">
+                        "Jaga tubuh Anda. Itu satu-satunya tempat Anda harus hidup." - Jim Rohn
+                    </div>
+                    
+                    <p>Olahraga rutin adalah komponen kunci lainnya. Anda tidak perlu menjadi atlet atau menghabiskan berjam-jam di gym. Mulailah dengan 30 menit aktivitas fisik moderat setiap hari - berjalan kaki, berlari, berenang, atau bersepeda. Yang penting adalah konsistensi. Olahraga tidak hanya memperkuat tubuh Anda, tetapi juga meningkatkan mood, mengurangi stres, dan meningkatkan fungsi kognitif.</p>
+                    
+                    <p>Nutrisi adalah bahan bakar untuk tubuh dan pikiran Anda. Fokus pada makanan utuh, tidak olahan - buah-buahan, sayuran, protein berkualitas, lemak sehat, dan karbohidrat kompleks. Kurangi gula, makanan olahan, dan minuman manis. Ingatlah pepatah: "Anda adalah apa yang Anda makan." Setiap makanan adalah kesempatan untuk memberi nutrisi pada tubuh Anda atau meracuninya.</p>
+                    
+                    <p>Tidur adalah sering diabaikan tetapi sangat penting. Dewasa membutuhkan 7-9 jam tidur berkualitas setiap malam untuk fungsi optimal. Selama tidur, tubuh Anda memperbaiki dirinya sendiri, otak Anda mengkonsolidasikan memori, dan sistem kekebalan Anda diperkuat. Buat rutinitas tidur yang konsisten, hindari layar sebelum tidur, dan pastikan kamar Anda gelap, tenang, dan sejuk.</p>
+                    
+                    <p>Kesehatan mental sama pentingnya dengan kesehatan fisik. Luangkan waktu setiap hari untuk meditasi, refleksi, atau sekadar duduk diam. Praktikkan rasa syukur dengan menuliskan tiga hal yang Anda syukuri setiap hari. Dan jangan takut untuk mencari bantuan profesional jika Anda mengalami kesulitan - itu adalah tanda kekuatan, bukan kelemahan.</p>
+                    
+                    <p>Terakhir, ingatlah bahwa kesehatan adalah perjalanan seumur hidup, bukan tujuan akhir. Fokus pada kemajuan, bukan kesempurnaan. Rayakan kemenangan kecil di sepanjang jalan dan bersabarlah dengan diri Anda sendiri. Setiap pilihan sehat yang Anda buat hari ini adalah investasi dalam diri Anda yang lebih kuat, lebih sehat, dan lebih bahagia di masa depan.</p>
+                    
+                    <p>Kesehatan adalah kekayaan sejati. Investasikan dengan bijak.</p>
+                </div>
+            </div>
+            
+            <div class="chapter-navigation">
+                <a href="#chapter3" class="nav-btn">
+                    <i class="fas fa-arrow-left"></i> Bab Sebelumnya: Kekuatan Fokus
+                </a>
+                <a href="#chapter5" class="nav-btn">
+                    Bab Berikutnya: Membangun Kekayaan <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chapter 5 -->
+    <section class="chapter" id="chapter5">
+        <div class="container">
+            <div class="chapter-header">
+                <div class="chapter-number">5</div>
+                <h2 class="chapter-title">Membangun Kekayaan</h2>
+                <p class="chapter-intro">Prinsip-prinsip keuangan yang mengubah hidup dan menciptakan kebebasan</p>
+            </div>
+            
+            <div class="content-section">
+                <h3 class="section-heading"><i class="fas fa-exclamation-triangle"></i> Tamparan</h3>
+                <div class="content-box">
+                    <p>Realitas keuangan yang menyakitkan: Kebanyakan pria hidup dari gaji ke gaji, terjebak dalam "rat race" tanpa jalan keluar. Mereka bekerja keras sepanjang hidup mereka, tetapi tidak pernah benar-benar maju secara finansial. Mereka memiliki utang yang menumpuk, tabungan yang minim, dan rencana pensiun yang tidak memadai.</p>
+                    
+                    <p>Statistik menunjukkan bahwa sebagian besar orang tidak memiliki cukup tabungan untuk menutupi pengeluaran darurat selama 3 bulan. Lebih mengejutkan lagi, banyak yang mendekati usia pensiun dengan hampir tidak ada tabungan sama sekali, terpaksa bekerja lebih lama atau bergantung pada orang lain untuk bertahan hidup.</p>
+                    
+                    <p>Mungkin Anda berpikir, "Saya masih muda, saya punya banyak waktu untuk mulai menabung dan berinvestasi." Tamparan berikutnya: Waktu adalah aset terbesar Anda dalam membangun kekayaan, dan setiap tahun yang Anda lewatkan tanpa mengambil tindakan adalah kesempatan yang hilang selamanya. Kekuatan bunga majemuk berarti bahwa semakin awal Anda mulai, semakin besar dampaknya.</p>
+                    
+                    <div class="highlight">
+                        "Kebanyakan orang tidak merencanakan untuk gagal, mereka gagal untuk merencanakan." - John L. Becker
+                    </div>
+                    
+                    <p>Fakta lain: Kebanyakan pria menghabiskan lebih banyak uang daripada yang mereka hasilkan, terjebak dalam siklus konsumsi yang tidak pernah berakhir. Mereka membeli barang-barang yang tidak mereka butuhkan dengan uang yang tidak mereka miliki untuk mengesankan orang yang tidak mereka pedulikan. Hasilnya? Stres keuangan, hubungan yang tegang, dan perasaan tidak pernah cukup.</p>
+                    
+                    <p>Banyak pria juga memiliki pengetahuan keuangan yang minim. Mereka tidak memahami cara kerja investasi, manajemen utang, atau perencanaan pajak. Mereka mengandalkan nasihat dari teman atau keluarga yang mungkin tidak lebih berpengetahuan, atau mereka menghindari topik keuangan sama sekali karena merasa tidak nyaman atau tidak kompeten.</p>
+                    
+                    <p>Terakhir, ingatlah bahwa tidak ada yang akan datang menyelamatkan Anda secara finansial. Pemerintah tidak akan memberikan Anda pensiun yang cukup untuk hidup dengan nyaman. Perusahaan tidak akan menjaga Anda selamanya. Satu-satunya orang yang bisa mengamankan masa depan finansial Anda adalah Anda sendiri, dan itu dimulai dengan pendidikan keuangan dan disiplin dalam menerapkan prinsip-prinsip itu.</p>
+                </div>
+            </div>
+            
+            <div class="content-section">
+                <h3 class="section-heading"><i class="fas fa-lightbulb"></i> Motivasi</h3>
+                <div class="content-box">
+                    <p>Kekayaan sejati bukan tentang memiliki banyak uang untuk membeli barang mewah. Ini tentang memiliki kebebasan - kebebasan untuk memilih bagaimana Anda menghabiskan waktu Anda, kebebasan untuk mengejar passion Anda, dan kebebasan dari stres keuangan. Kabar baiknya: Siapa pun dapat membangun kekayaan dengan prinsip-prinsip yang tepat dan disiplin untuk menerapkannya.</p>
+                    
+                    <p>Bayangkan hidup tanpa khawatir tentang tagihan. Memiliki cukup uang untuk menutupi kebutuhan Anda dan masih memiliki surplus untuk berinvestasi. Mampu mengambil cuti panjang untuk bepergian atau menghabiskan waktu dengan keluarga. Memiliki sumber daya untuk membantu orang lain dan membuat dampak positif di dunia. Ini adalah kebebasan finansial, dan itu dapat menjadi kenyataan bagi Anda.</p>
+                    
+                    <p>Langkah pertama dalam membangun kekayaan adalah mengendalikan arus kas Anda. Anda harus menghabiskan lebih sedikit daripada yang Anda hasilkan dan menginvestasikan selisihnya. Sederhana, tetapi tidak mudah. Mulailah dengan melacak semua pengeluaran Anda selama sebulan. Anda akan terkejut menemukan di mana uang Anda benar-benar pergi.</p>
+                    
+                    <div class="highlight">
+                        "Jangan menghemat apa yang tersisa setelah menghabiskan; belanjakan apa yang tersisa setelah menabung." - Warren Buffett
+                    </div>
+                    
+                    <p>Prinsip fundamental lainnya adalah "bayar diri Anda dulu". Setiap kali Anda menerima penghasilan, alokasikan sebagian untuk tabungan dan investasi sebelum Anda membayar tagihan atau menghabiskan untuk hal lain. Mulailah dengan 10% dan secara bertahap tingkatkan menjadi 20% atau lebih. Perlakukan ini sebagai pengeluaran wajib yang tidak dapat dinegosiasikan.</p>
+                    
+                    <p>Hindari utang konsumtif seperti wabah. Utang kartu kredit, pinjaman pribadi, dan pembelian cicilan adalah penghalang terbesar menuju kebebasan finansial. Jika Anda memiliki utang, buat rencana untuk melunasinya secepat mungkin. Mulai dengan utang yang memiliki bunga tertinggi dan secara konsisten alokasikan dana tambahan untuk melunasinya.</p>
+                    
+                    <p>Investasikan untuk jangka panjang. Jangan mencoba mengalahkan pasar atau menjadi kaya dengan cepat. Fokus pada investasi yang beragam, biaya rendah, dan jangka panjang seperti dana indeks. Ingatlah bahwa waktu di pasar lebih penting daripada mencoba mengatur waktu pasar. Semakin awal Anda mulai berinvestasi, semakin besar keuntungan dari bunga majemuk.</p>
+                    
+                    <p>Peningkatkan penghasilan Anda sama pentingnya dengan mengelola pengeluaran Anda. Investasikan dalam diri Anda melalui pendidikan, keterampilan, dan pengembangan profesional. Cari cara untuk menghasilkan pendapatan tambahan melalui pekerjaan sampingan, bisnis kecil, atau investasi. Semakin tinggi penghasilan Anda, semakin cepat Anda dapat mencapai tujuan keuangan Anda.</p>
+                    
+                    <p>Terakhir, ingatlah bahwa membangun kekayaan adalah maraton, bukan sprint. Ada akan ada pasang surut di sepanjang jalan. Pasar akan turun, pengeluaran tak terduga akan muncul, dan Anda akan menghadapi godaan untuk menyimpang dari rencana Anda. Tetaplah disiplin, fokus pada tujuan jangka panjang Anda, dan percayalah pada prosesnya.</p>
+                    
+                    <p>Dengan prinsip-prinsip ini dan komitmen untuk menerapkannya secara konsisten, Anda dapat mengubah hidup finansial Anda dan menciptakan kebebasan yang memungkinkan Anda hidup sepenuhnya sesuai dengan ketentuan Anda sendiri.</p>
+                    
+                    <p>Kebebasan finansial adalah pilihan. Pilihlah dengan bijak.</p>
+                </div>
+            </div>
+            
+            <div class="chapter-navigation">
+                <a href="#chapter4" class="nav-btn">
+                    <i class="fas fa-arrow-left"></i> Bab Sebelumnya: Kesehatan adalah Kekayaan
+                </a>
+                <a href="#chapters" class="nav-btn">
+                    Kembali ke Daftar Isi <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <h3>Pria 1% - Jadilah Berbeda dari Orang Lain</h3>
+                <p>Transformasi diri Anda menjadi pria unggul yang berbeda dari 99% pria lainnya</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Pria 1%. Hak Cipta Dilindungi.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Add active class to navigation on scroll
+        window.addEventListener('scroll', () => {
+            let current = '';
+            const sections = document.querySelectorAll('section');
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= (sectionTop - 200)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            document.querySelectorAll('nav ul li a').forEach(li => {
+                li.classList.remove('active');
+                if (li.getAttribute('href').slice(1) === current) {
+                    li.classList.add('active');
+                }
+            });
+        });
+
+        // Add animation to cards on scroll
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = 1;
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.toc-card').forEach(card => {
+            card.style.opacity = 0;
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
